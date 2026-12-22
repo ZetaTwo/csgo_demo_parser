@@ -1,5 +1,7 @@
 # CS:GO Demo parser
 
+> **Archived:** This project is unfinished and no longer maintained. It is kept public for reference.
+
 This project aims to create a reusable library for parsing CS:GO demo files.
 It uses a combination of [Kaitai](https://kaitai.io/) and [protobuf](https://developers.google.com/protocol-buffers/) to parse the CS:GO .dem demo files. The reason both are used is that CS:GO uses protobuf internally for some, but not all of their packets and then they wrap it all in a custom demo format. Kaitai is used to parse the outer binary format and then protobuf is used to parse the individual messages in the packets.
 
@@ -7,17 +9,17 @@ Some basic info on the demo format: https://developer.valvesoftware.com/wiki/DEM
 
 ## Project status
 
-This library is not fully functional yet. Initially the goal was to write a parser based purely on Kaitai Struct and Protobuf to make it portable.
+This library was never finished. Initially the goal was to write a parser based purely on Kaitai Struct and Protobuf to make it portable.
 It turned out, due to how the demo file format is structured, that this is not really currently feasible.
 
-Instead, the idea is to create a parser and tool in one language, currently python, to convert the demos into a different, more consistently structured format.
-This format will possibly be based on protobuf. Then that file fromat will be much to parse in any protobuf supported language of choice.
+Instead, the idea was to create a parser and tool in one language, currently python, to convert the demos into a different, more consistently structured format.
+This format would possibly be based on protobuf, making it much easier to parse in any language with protobuf support.
 
-Currently, I'm still implementing parsing for all frames and messages.
+Parsing was only implemented for some of the frames and messages.
 
 ## Install
 
-Run install.sh or perform the equivalent actions:
+`install.sh` no longer works because the Kaitai package repository it uses has been shut down. Get the compiler from [kaitai.io](https://kaitai.io/) instead and perform the remaining steps manually:
 
 1. Install Kaitai compiler
 2. Install Kaitai runtime for the language of your choice
